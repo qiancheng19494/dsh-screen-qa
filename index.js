@@ -15,6 +15,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import z from '@deepseek-ai/schemastery'
+import { createAnswerBridge } from './lib/bridge.js'
 import { createModelProxy } from './lib/model-proxy.js'
 
 /** Cordis plugin name. */
@@ -24,6 +25,7 @@ export const name = 'screen-qa'
 export const inject = ['tools', 'skills', 'llm']
 
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
+const PACKAGE_VERSION = JSON.parse(readFileSync(path.join(PACKAGE_DIR, 'package.json'), 'utf8')).version
 const PY_DIR = path.join(PACKAGE_DIR, 'python')
 const SOLVER_PY = path.join(PY_DIR, 'solve_text.py')
 const SKILL_MD = path.join(PACKAGE_DIR, 'docs', 'SKILL.md')
@@ -66,6 +68,10 @@ export const Config = z.object({
     .default('')
     .description('Directory for screen captures. Empty uses a temporary directory.'),
   keepScreenshots: z.boolean().default(false).description('Keep screen captures instead of cleaning them up.'),
+  bridgePort: z
+    .number()
+    .default(53410)
+    .description('Loopback port of the answer bridge used by the standalone ScreenQABar app. 0 disables it.'),
 })
 
 function expandHome(value) {
@@ -614,5 +620,23 @@ export function apply(ctx, config) {
   )
   for (const tool of buildTools(ctx, config)) {
     ctx.effect(() => ctx.tools.register(tool))
+  }
+  // Loopback bridge for the standalone menu-bar app: answers with the plugin's
+  // own key / DSH-account model, so the app needs no separate configuration.
+  const bridgePort = Number(config?.bridgePort ?? 53410)
+  if (Number.isFinite(bridgePort) && bridgePort > 0) {
+    const bridge = createAnswerBridge({
+      version: PACKAGE_VERSION,
+      solve: (question, overrides) => solveQuestion(ctx, question, config, null, overrides),
+    })
+    ctx.effect(() => {
+      bridge.start(bridgePort).then(
+        (port) => ctx.logger?.info?.('screen-qa answer bridge listening on 127.0.0.1:' + port),
+        (error) => ctx.logger?.warn?.('screen-qa answer bridge unavailable: ' + (error?.message || error)),
+      )
+      return () => {
+        bridge.close()
+      }
+    })
   }
 }

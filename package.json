@@ -1,6 +1,6 @@
 {
   "name": "dsh-screen-qa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "macOS screen Q&A for DeepSeek Harness: Apple Vision OCR reads the question off the screen, DeepSeek multi-sample voting answers it.",
   "license": "MIT",
   "type": "module",

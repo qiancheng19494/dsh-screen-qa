@@ -21,7 +21,20 @@ Web UI if needed. The plugin registers:
 - the `screen-qa` skill (workflow guidance for the agent);
 - plugin settings: `apiKey`, `model`, `baseUrl`, `useDshModel`, `llmProvider`, `llmModel`, `samples`,
   `temperature`, `verify`, `adaptive`, `reasoner`, `pythonPath`, `timeoutSec`, `screenshotDir`,
-  `keepScreenshots`.
+  `keepScreenshots`, `bridgePort`.
+
+## Answer bridge (for companion apps)
+
+While the plugin is enabled it also serves a tiny HTTP answer bridge on `127.0.0.1` (default port `53410`,
+`bridgePort: 0` disables it). It lets a native app reuse the already-logged-in DeepSeek Harness model account
+without asking for an API key:
+
+```text
+GET  /health            → {"ok":true,"name":"dsh-screen-qa","version":"0.2.0"}
+POST /answer            {"question":"…", "samples":3, "fast":false} → the solver result JSON
+```
+
+Only loopback requests are served; the bridge is meant for local tools such as the Screen Q&A menu bar app.
 
 ## Requirements
 
@@ -37,6 +50,7 @@ Web UI if needed. The plugin registers:
 
 ```text
 index.js            Cordis plugin: tools + skill registration, config schema
+lib/bridge.js       loopback answer bridge (GET /health, POST /answer)
 cordis.patch.yml    bundle patch inserted into the profile
 python/             vendored screen-qa engine (solver, verify, prompts, DeepSeek client)
 python/solve_text.py  stdin JSON → stdout JSON bridge used by the tools
