@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "屏幕问答",
+    "description": "用 macOS 原生 OCR 从屏幕读出题目，再交给 DeepSeek 多采样投票作答。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

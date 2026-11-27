@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Screen Q&A",
+    "description": "Read questions off the screen with Apple Vision OCR and answer them with DeepSeek multi-sample voting.",
+    "detail": "docs/DETAIL.md"
+  }
+}

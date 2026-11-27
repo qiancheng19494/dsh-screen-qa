@@ -1,0 +1,5 @@
+node_modules/
+.swift-cache/
+bin/screen-qa-ocr
+*.log
+.DS_Store

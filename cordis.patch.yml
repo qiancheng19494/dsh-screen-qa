@@ -1,0 +1,4 @@
+# dsh-screen-qa: macOS screen Q&A tools plus the bundled screen-qa skill.
+- insert:
+    - id: screen-qa
+      name: dsh-screen-qa

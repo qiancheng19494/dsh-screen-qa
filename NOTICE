@@ -1,0 +1,17 @@
+dsh-screen-qa
+=============
+
+Copyright (c) 2026 dsh-screen-qa contributors. MIT License (see LICENSE).
+
+This package vendors the pure-standard-library answering engine of the screen-qa project:
+
+  screen-qa — 屏幕问答：截图 → OCR/视觉模型 → DeepSeek 多采样投票作答，答案自动复制
+  https://github.com/qiancheng19494/screen-qa
+  MIT License, Copyright (c) the screen-qa authors.
+  Vendored files live in python/ (solver, verify, codingq, subjects, questions, deepseek_api, prompts,
+  ocrcheck, codefix) and python/LICENSE.screen-qa. Local modifications: import-safe vendoring,
+  stdin/stdout JSON bridge (python/solve_text.py), no GUI/OCR/Windows dependencies.
+
+Apple Vision OCR helper: ocr/ocr.swift, written for this bundle.
+
+Markdown skill body and plugin metadata: this repository, MIT.

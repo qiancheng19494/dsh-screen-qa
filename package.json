@@ -1,0 +1,46 @@
+{
+  "name": "dsh-screen-qa",
+  "version": "0.1.0",
+  "description": "macOS screen Q&A for DeepSeek Harness: Apple Vision OCR reads the question off the screen, DeepSeek multi-sample voting answers it.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "python",
+    "ocr",
+    "bin",
+    "README.md",
+    "NOTICE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "screen-qa",
+    "ocr",
+    "deepseek"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
